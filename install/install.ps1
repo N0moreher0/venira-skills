@@ -99,6 +99,13 @@ foreach ($job in $jobs) {
 
 if ($selected -contains 'claude-code') {
   $dest = Join-Path $HOME '.claude\skills'
+  foreach ($old in @('venira-add-tool', 'venira-debug-ci', 'venira-git-pr', 'venira-memory')) {
+    $oldPath = Join-Path $dest $old
+    if (Test-Path $oldPath) {
+      if ($Apply) { Remove-Item $oldPath -Recurse -Force; Write-Host "  claude-code: removed retired $old" }
+      else { Write-Host "  claude-code: would remove retired $old" }
+    }
+  }
   if ($Apply) {
     New-Item -ItemType Directory -Force $dest | Out-Null
     foreach ($skill in (Get-ChildItem (Join-Path $skillsRoot 'skills') -Directory)) {
@@ -109,7 +116,7 @@ if ($selected -contains 'claude-code') {
       Write-Host "  claude-code: installed $($skill.Name)"
     }
   } else {
-    Write-Host "  claude-code: would mirror $skillsRoot\skills -> $dest (4 skills, overwriting)"
+    Write-Host "  claude-code: would mirror $skillsRoot\skills -> $dest (overwriting)"
   }
 }
 

@@ -1,6 +1,6 @@
 # Venira Skills
 
-The full Venira coding-agent bundle: five Anthropic-style skills plus the venira-mcp MCP server (files, search, shell, git, CI, PRs, checkpoints, audit — `core` 18, `default` 31 or `expert` 44 tools, chosen by `VENIRA_TOOL_MODE`), packaged as a plugin. One install gives a client both the tools and the workflow discipline.
+The full Venira coding-agent bundle: one complete skill plus the venira-mcp MCP server (files, search, shell, git, CI, PRs, checkpoints, audit — `core` 18, `default` 33 or `expert` 46 tools, chosen by `VENIRA_TOOL_MODE`), packaged as a plugin. One install gives a client both the tools and the workflow discipline.
 
 | Shape | Use | Path |
 |---|---|---|
@@ -13,15 +13,9 @@ The full Venira coding-agent bundle: five Anthropic-style skills plus the venira
 | `install/` | one-command installer for non-plugin clients | repo root |
 | `<name>.skill` | claude.ai GUI upload | repo root |
 
-## Skills
+## Skill
 
-| Skill | Use when the user wants to… |
-|---|---|
-| `venira-coding-workflow` | write, fix, review, refactor or delete code — the standard orient → checkpoint → edit → verify → roll back loop |
-| `venira-add-tool` | add/extend/register a tool in the server |
-| `venira-debug-ci` | diagnose a red build, test or CI run from logs |
-| `venira-git-pr` | commit, branch, push, open/maintain a PR, merge |
-| `venira-memory` | read the workspace handoff note at the start, write it before you finish or run out of context |
+`venira-coding-workflow` is the only skill. It covers tool modes and every tool, the execute_js SDK, the orient/checkpoint/edit/verify/rollback loop, git and PRs, CI debugging, screen control, adding server tools, error recovery and the handoff note.
 
 ## Install — Claude Code (one install: server + skills)
 
@@ -33,13 +27,13 @@ claude plugin marketplace add ./
 claude plugin install venira-mcp@venira-skills
 ```
 
-The plugin carries the five skills and a stdio MCP entry for `venira-mcp@latest` with an end-user-safe default env (`TOOL_MODE=default`, `SECURITY_PROFILE=balanced`, `OUTPUT_MODE=compact`, `JS_EXEC_MODE=off`, `UNRESTRICTED=0`, `ALLOW_SELF_INSTALL=0`). `switch_workspace` follows `VENIRA_SECURITY_PROFILE`: under `balanced` (the default) it switches only inside the roots listed in `VENIRA_WORKSPACE` (absolute paths separated by `;` or `,`, the first one is the workspace root; unset = locked to the spawn workspace); under `trusted`/`off` it switches to any existing directory — no client restart needed in either case.
+The plugin carries the skill and a stdio MCP entry for `venira-mcp@latest` with an end-user-safe default env (`TOOL_MODE=default`, `SECURITY_PROFILE=balanced`, `OUTPUT_MODE=compact`, `JS_EXEC_MODE=off`, `UNRESTRICTED=0`, `ALLOW_SELF_INSTALL=0`). `switch_workspace` follows `VENIRA_SECURITY_PROFILE`: under `balanced` (the default) it switches only inside the roots listed in `VENIRA_WORKSPACE` (absolute paths separated by `;` or `,`, the first one is the workspace root; unset = locked to the spawn workspace); under `trusted`/`off` it switches to any existing directory — no client restart needed in either case.
 
 If you develop the server itself on this machine, prefer the manual local install instead and do not install both: see [`local-mcp/README.md`](local-mcp/README.md).
 
-### Tool modes and the skills
+### Tool modes
 
-The plugin's connector runs `VENIRA_TOOL_MODE=default` (31 tools). That mode leaves out the PR and CI tools (`pr_*`, `ci_*`) and the diagnostics kit (`explain_error`, `plan_read_batch`), which exist only in `expert` (44 tools). `venira-git-pr` and `venira-debug-ci` use them for the PR and CI steps; without them the skills fall back to local work (`git`, `shell_run`) and say what is missing. To get the full flow, set `VENIRA_TOOL_MODE` to `expert` in the connector's env (and connect a git host: `github_connect` or `GITHUB_TOKEN`). `core` (18 tools) is for small models: no `apply_patch`, `copy_path`, `diff_files`, `symbol_references`, `dependency_graph`, `health` and friends, and the skills name the fallback for each.
+The plugin connector runs `VENIRA_TOOL_MODE=default`. PR and CI tools need `expert` and a git host (`github_connect` or `GITHUB_TOKEN`).
 
 Uninstall:
 
@@ -57,7 +51,7 @@ Same files. Either drop the folder into the app via **Add > Upload plugin** (acc
 | macOS | `/Library/Application Support/Claude/org-plugins/venira-mcp/` |
 | Windows | `C:\Program Files\Claude\org-plugins\venira-mcp\` |
 
-Cowork sessions will see all five skills, and the `venira-mcp` connector will be available from the Connectors tab after sign-in. No per-machine npm pre-install is needed — the connector runs `npx -y venira-mcp@latest` (Node ≥ 20 required).
+Cowork sessions will see the skill, and the `venira-mcp` connector will be available from the Connectors tab after sign-in. No per-machine npm pre-install is needed — the connector runs `npx -y venira-mcp@latest` (Node ≥ 20 required).
 
 Zip first (Windows):
 
@@ -71,7 +65,7 @@ Compress-Archive -Path .\skills,.\.claude-plugin,.\.mcp.json,.\local-mcp,.\READM
 .\install\install.ps1 -Client all -Apply -Path C:\path\to\project
 ```
 
-This writes `AGENTS.md` (opencode + Codex), `GEMINI.md` (Antigravity / Gemini CLI), and mirrors the five skills into `~/.claude/skills/`. For the MCP server on those clients, follow [`local-mcp/README.md`](local-mcp/README.md).
+This writes `AGENTS.md` (opencode + Codex), `GEMINI.md` (Antigravity / Gemini CLI), and mirrors the skill into `~/.claude/skills/`. For the MCP server on those clients, follow [`local-mcp/README.md`](local-mcp/README.md).
 
 For Claude Desktop / Cowork GUI upload, a pre-built plugin bundle is at `venira-mcp.plugin` (git-ignored; rebuild with: `Compress-Archive -Path @('.claude-plugin','skills','.mcp.json','local-mcp','README.md','LICENSE') -DestinationPath venira-mcp.plugin -Force`).
 
@@ -90,17 +84,17 @@ check-skills.ps1            check the skills against the venira-mcp source (tool
 clients/README.md           per-client matrix
 ```
 
-## Rules every skill assumes
+## Rules the skill assumes
 
 - Tool names are written as the stable part (`read_file`); the client may prefix them (e.g. `mcp__venira__read_file`).
 - `git action=push` pushes one branch to a named remote (no force, delete or URL; refused under `strict`). A plain `git push` through `shell_run` is allowed without approval except under `strict`; force/delete/URL pushes still need one in `balanced` and `strict`.
-- Tools differ per mode (`core` 18 / `default` 31 / `expert` 44). When a tool a skill names is not in `tools/list`, the skill says what to do instead; never guess its arguments.
+- Tools differ per mode (`core` 18 / `default` 33 / `expert` 46). When a tool a skill names is not in `tools/list`, the skill says what to do instead; never guess its arguments.
 - The workspace note (`memory`) is capped at 10000 bytes. Pass `if_version` from the last read when writing; a `conflict` means someone else wrote first.
 - Decisions are cached; external edits bypass the cache, so call `cache_clear` after touching files outside the server.
 - Snapshots carry the recovery path; `action=restore` with `dry_run=1` first, `paths` to restore a subset.
 - Approvals are human-only; a skill never grants one itself.
 
-## Updating a skill
+## Updating the skill
 
 1. Edit `skills/<name>/SKILL.md` (the file must be named `SKILL.md`; the plugin, `rebuild.ps1`, `build-clients.ps1` and the installer all read that name). Tool names are the bare ones (`read_file`, `git action=push`) and must exist in `TOOL_DOCS` of the server (`tools/project-docs.ts`); do not use removed names (`change_impact`, `read_batch`, `edit_batch`, `project_*`, `VENIRA_WORKSPACE_ROOTS`) or the skill will document something that isn't there.
 2. `.\check-skills.ps1` — compare the skills with the venira-mcp source next to this repo (`-ServerRoot` to point elsewhere).

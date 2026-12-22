@@ -2,13 +2,13 @@
 
 | Client | How the skills activate | Target file | Installed by |
 |---|---|---|---|
-| **Claude Code + plugin** | one install: plugin carries the five skills and the MCP connector (`npx venira-mcp@latest`) | `<repo-root>\` as a marketplace | `claude plugin marketplace add ./ && claude plugin install venira-mcp@venira-skills` |
+| **Claude Code + plugin** | one install: plugin carries the skill and the MCP connector (`npx venira-mcp@latest`) | `<repo-root>\` as a marketplace | `claude plugin marketplace add ./ && claude plugin install venira-mcp@venira-skills` |
 | **Claude Desktop / Cowork** | Add > Upload plugin (.zip or .plugin), or per-org plugin directory | app GUI | manual upload or org-plugins dir |
 | **opencode** | opencode loads `AGENTS.md` from the project root (or a parent dir) as standing instructions | `<repo>/AGENTS.md` | `install\install.ps1 -Client opencode -Apply -Path <repo>` |
 | **Codex CLI** | codex loads `AGENTS.md` from the current directory upward | `<repo>/AGENTS.md` | `install\install.ps1 -Client codex -Apply -Path <repo>` |
 | **Antigravity / Gemini** | gemini-cli loads `GEMINI.md` from the project root | `<repo>/GEMINI.md` | `install\install.ps1 -Client antigravity -Apply -Path <repo>` |
-| **Claude Code (skills only, no plugin)** | Claude Code discovers personal skills in `~/.claude/skills/<name>/SKILL.md` | `~/.claude/skills/venira-*/SKILL.md` | `install\install.ps1 -Client claude-code -Apply` |
-| **Claude.ai web / desktop (no plugin)** | Customize → Skills → upload each `.skill` | claude.ai/settings or app GUI | manual upload (one-time) |
+| **Claude Code (skills only, no plugin)** | Claude Code discovers personal skills in `~/.claude/skills/<name>/SKILL.md` | `~/.claude/skills/venira-coding-workflow/SKILL.md` | `install\install.ps1 -Client claude-code -Apply` |
+| **Claude.ai web / desktop (no plugin)** | Customize → Skills → upload the `.skill` | claude.ai/settings or app GUI | manual upload (one-time) |
 | **Generic MCP / other LLMs** | no skill mechanism; paste instructions into the system prompt | your client's instructions/system prompt | manually paste `clients/opencode/AGENTS.md` |
 | **venira-mcp server** | skills are *not* tools; the MCP server exposes the bare, unprefixed tool names. The plugin bundles it for end users (`npx venira-mcp@latest`); this file covers the manual route, which server developers should prefer | see above | see above |
 
@@ -27,8 +27,8 @@ cd G:\Venira\Venira-mcp-skills
 .\install\install.ps1 -Client all -Apply -Path C:\path\to\project
 ```
 
-It writes `AGENTS.md` (opencode + Codex), `GEMINI.md` (Antigravity / Gemini CLI), and mirrors the five skills into `~/.claude/skills/`. For Claude Code / Desktop, install the plugin once — it covers both the skills and the MCP server, and you are done (unless you develop the server on this machine, in which case see [local-mcp/README.md](../local-mcp/README.md)).
+It writes `AGENTS.md` (opencode + Codex), `GEMINI.md` (Antigravity / Gemini CLI), and mirrors the skill into `~/.claude/skills/`. For Claude Code / Desktop, install the plugin once — it covers both the skills and the MCP server, and you are done (unless you develop the server on this machine, in which case see [local-mcp/README.md](../local-mcp/README.md)).
 
 ## Checking it works
 
-Ask the agent something in scope, e.g. "add a tool to the server" (should load `venira-add-tool`) or "commit these changes" (should load `venira-git-pr`). If it does not, verify the file is in the project root and the agent can read it (or the plugin is installed).
+Ask the agent something in scope, e.g. "fix this bug" or "commit these changes" (both should load `venira-coding-workflow`). If it does not, verify the file is in the project root and the agent can read it (or the plugin is installed).

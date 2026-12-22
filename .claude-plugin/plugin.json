@@ -1,8 +1,8 @@
 {
   "name": "venira-mcp",
   "displayName": "Venira MCP",
-  "version": "1.28.0",
-  "description": "The full Venira coding-agent bundle: the venira-mcp MCP server (files, search, shell, git, CI, PRs, checkpoints, audit) plus five skills that teach any Claude client the workflow. One install gives both the tools and the discipline. The server runs as npx venira-mcp@latest with balanced/compact defaults and the `default` tool mode (31 tools); the PR/CI steps of the git-pr and debug-ci skills need VENIRA_TOOL_MODE=expert. switch_workspace follows VENIRA_SECURITY_PROFILE and switches only inside the roots listed in VENIRA_WORKSPACE (unset = locked to the spawn workspace), or anywhere under trusted/off.",
+  "version": "2.0.0",
+  "description": "The venira-mcp MCP server (files, search, shell, git, CI, PRs, checkpoints, screen, audit) plus one complete skill, venira-coding-workflow. The server runs as npx venira-mcp@latest with balanced/compact defaults and the default tool mode (33 tools, execute_js hidden while VENIRA_JS_EXEC_MODE=off); PR/CI tools need VENIRA_TOOL_MODE=expert. switch_workspace follows VENIRA_SECURITY_PROFILE and VENIRA_WORKSPACE.",
   "author": {
     "name": "N0moreher0",
     "url": "https://github.com/N0moreher0"
@@ -10,5 +10,11 @@
   "homepage": "https://github.com/N0moreher0/Venira-mcp",
   "repository": "https://github.com/N0moreher0/Venira-mcp-skills",
   "license": "AGPL-3.0-only",
-  "keywords": ["venira", "mcp", "git", "ci", "coding-agent"]
+  "keywords": [
+    "venira",
+    "mcp",
+    "git",
+    "ci",
+    "coding-agent"
+  ]
 }

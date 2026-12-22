@@ -148,11 +148,9 @@ if ($script:failures -eq $before) { Pass "tool counts per mode and memory cap ma
 # ---- facts a skill must carry ------------------------------------------------
 $before = $script:failures
 $must = @(
-  @{ file = 'skills/venira-memory/SKILL.md'; token = 'if_version' },
-  @{ file = 'skills/venira-memory/SKILL.md'; token = 'conflict' },
-  @{ file = 'skills/venira-git-pr/SKILL.md'; token = 'git action=push' },
-  @{ file = 'skills/venira-git-pr/SKILL.md'; token = 'expert' },
-  @{ file = 'skills/venira-debug-ci/SKILL.md'; token = 'expert' }
+  @{ file = 'skills/venira-coding-workflow/SKILL.md'; token = 'if_version' },
+  @{ file = 'skills/venira-coding-workflow/SKILL.md'; token = 'git action=push' },
+  @{ file = 'skills/venira-coding-workflow/SKILL.md'; token = 'expert' }
 )
 foreach ($c in $must) {
   $p = Join-Path $Root $c.file
