@@ -33,7 +33,7 @@ If you develop the server itself on this machine, prefer the manual local instal
 
 ### Tool modes
 
-The plugin runs `VENIRA_TOOL_MODE=minimal`. CI needs a git host login (`GITHUB_TOKEN` or `github_connect`). `venira.ci()` and `venira.health()` need a venira-mcp release newer than 6.1.0.
+The plugin runs `VENIRA_TOOL_MODE=minimal`. CI needs a git host login (`GITHUB_TOKEN` or `github_connect`). `venira.ci()` and `venira.health()` need a venira-mcp release newer than 6.1.0. SDK batching, pending-call IPC lifetime, top-level await and the status-only envelope contract are in venira-mcp 7.0.0.
 
 Uninstall:
 

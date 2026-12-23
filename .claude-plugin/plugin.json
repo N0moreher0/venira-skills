@@ -1,7 +1,7 @@
 {
   "name": "venira-mcp",
   "displayName": "Venira MCP",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "The venira-mcp MCP server in minimal mode (execute_js, shell_status, screen_inspect) plus the venira-coding-workflow skill. execute_js asks for approval by default (VENIRA_JS_EXEC_MODE=ask).",
   "author": {
     "name": "N0moreher0",
