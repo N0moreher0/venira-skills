@@ -113,28 +113,6 @@ if ($script:failures -eq $before) { Pass "no removed names in $($scan.Count) fil
 # ---- numbers -----------------------------------------------------------------
 $before = $script:failures
 $cwPath = Join-Path $Root 'skills/venira-coding-workflow/SKILL.md'
-if (Test-Path $cwPath) {
-  $cw = Read-Text $cwPath
-  foreach ($m in @('core', 'default', 'expert')) {
-    $g = [regex]::Match($cw, ('`' + $m + '` \((\d+) tools'))
-    if (-not $g.Success) { Fail "venira-coding-workflow: no '$m (N tools)' claim"; continue }
-    if ([int]$g.Groups[1].Value -ne $counts[$m]) { Fail "venira-coding-workflow: $m is $($g.Groups[1].Value) tools, server has $($counts[$m])" }
-  }
-}
-$readmePath = Join-Path $Root 'README.md'
-if (Test-Path $readmePath) {
-  $rd = Read-Text $readmePath
-  $g = [regex]::Match($rd, '`core` (\d+), `default` (\d+) or `expert` (\d+) tools')
-  if (-not $g.Success) { Fail 'README.md: no "core N, default N or expert N tools" claim' }
-  else {
-    $i = 1
-    foreach ($m in @('core', 'default', 'expert')) {
-      if ([int]$g.Groups[$i].Value -ne $counts[$m]) { Fail "README.md: $m is $($g.Groups[$i].Value) tools, server has $($counts[$m])" }
-      $i++
-    }
-  }
-  if ($rd -match '38 tools') { Fail 'README.md: still says 38 tools' }
-}
 $memSkill = Join-Path $Root 'skills/venira-memory/SKILL.md'
 foreach ($p in @($memSkill, $cwPath)) {
   if (-not (Test-Path $p)) { continue }
@@ -150,7 +128,7 @@ $before = $script:failures
 $must = @(
   @{ file = 'skills/venira-coding-workflow/SKILL.md'; token = 'if_version' },
   @{ file = 'skills/venira-coding-workflow/SKILL.md'; token = 'git action=push' },
-  @{ file = 'skills/venira-coding-workflow/SKILL.md'; token = 'expert' }
+  @{ file = 'skills/venira-coding-workflow/SKILL.md'; token = 'venira.ci' }
 )
 foreach ($c in $must) {
   $p = Join-Path $Root $c.file

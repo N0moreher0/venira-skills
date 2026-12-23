@@ -1,6 +1,6 @@
 # Venira Skills
 
-The full Venira coding-agent bundle: one complete skill plus the venira-mcp MCP server (files, search, shell, git, CI, PRs, checkpoints, audit — `core` 18, `default` 33 or `expert` 46 tools, chosen by `VENIRA_TOOL_MODE`), packaged as a plugin. One install gives a client both the tools and the workflow discipline.
+The Venira coding-agent bundle: one short skill plus the venira-mcp MCP server in minimal mode (`execute_js`, `shell_status`, `screen_inspect`), packaged as a plugin.
 
 | Shape | Use | Path |
 |---|---|---|
@@ -15,7 +15,7 @@ The full Venira coding-agent bundle: one complete skill plus the venira-mcp MCP 
 
 ## Skill
 
-`venira-coding-workflow` is the only skill. It covers tool modes and every tool, the execute_js SDK, the orient/checkpoint/edit/verify/rollback loop, git and PRs, CI debugging, screen control, adding server tools, error recovery and the handoff note.
+`venira-coding-workflow` is the only skill. It covers the execute_js loop (orient, checkpoint, edit, verify, rollback, git), CI and health, screen control and the handoff note.
 
 ## Install — Claude Code (one install: server + skills)
 
@@ -27,13 +27,13 @@ claude plugin marketplace add ./
 claude plugin install venira-mcp@venira-skills
 ```
 
-The plugin carries the skill and a stdio MCP entry for `venira-mcp@latest` with an end-user-safe default env (`TOOL_MODE=default`, `SECURITY_PROFILE=balanced`, `OUTPUT_MODE=compact`, `JS_EXEC_MODE=off`, `UNRESTRICTED=0`, `ALLOW_SELF_INSTALL=0`). `switch_workspace` follows `VENIRA_SECURITY_PROFILE`: under `balanced` (the default) it switches only inside the roots listed in `VENIRA_WORKSPACE` (absolute paths separated by `;` or `,`, the first one is the workspace root; unset = locked to the spawn workspace); under `trusted`/`off` it switches to any existing directory — no client restart needed in either case.
+The plugin carries the skill and a stdio MCP entry for `venira-mcp@latest` with `TOOL_MODE=minimal`, `SECURITY_PROFILE=balanced`, `OUTPUT_MODE=compact`, `JS_EXEC_MODE=ask` (execute_js asks for approval), `UNRESTRICTED=0`, `ALLOW_SELF_INSTALL=0`. `switch_workspace` follows `VENIRA_SECURITY_PROFILE`.
 
 If you develop the server itself on this machine, prefer the manual local install instead and do not install both: see [`local-mcp/README.md`](local-mcp/README.md).
 
 ### Tool modes
 
-The plugin connector runs `VENIRA_TOOL_MODE=default`. PR and CI tools need `expert` and a git host (`github_connect` or `GITHUB_TOKEN`).
+The plugin runs `VENIRA_TOOL_MODE=minimal`. CI needs a git host login (`GITHUB_TOKEN` or `github_connect`). `venira.ci()` and `venira.health()` need a venira-mcp release newer than 6.1.0.
 
 Uninstall:
 
@@ -88,7 +88,7 @@ clients/README.md           per-client matrix
 
 - Tool names are written as the stable part (`read_file`); the client may prefix them (e.g. `mcp__venira__read_file`).
 - `git action=push` pushes one branch to a named remote (no force, delete or URL; refused under `strict`). A plain `git push` through `shell_run` is allowed without approval except under `strict`; force/delete/URL pushes still need one in `balanced` and `strict`.
-- Tools differ per mode (`core` 18 / `default` 33 / `expert` 46). When a tool a skill names is not in `tools/list`, the skill says what to do instead; never guess its arguments.
+- The skill assumes minimal mode: 3 tools, everything else through `venira.*`.
 - The workspace note (`memory`) is capped at 10000 bytes. Pass `if_version` from the last read when writing; a `conflict` means someone else wrote first.
 - Decisions are cached; external edits bypass the cache, so call `cache_clear` after touching files outside the server.
 - Snapshots carry the recovery path; `action=restore` with `dry_run=1` first, `paths` to restore a subset.

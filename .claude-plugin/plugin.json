@@ -1,8 +1,8 @@
 {
   "name": "venira-mcp",
   "displayName": "Venira MCP",
-  "version": "2.0.0",
-  "description": "The venira-mcp MCP server (files, search, shell, git, CI, PRs, checkpoints, screen, audit) plus one complete skill, venira-coding-workflow. The server runs as npx venira-mcp@latest with balanced/compact defaults and the default tool mode (33 tools, execute_js hidden while VENIRA_JS_EXEC_MODE=off); PR/CI tools need VENIRA_TOOL_MODE=expert. switch_workspace follows VENIRA_SECURITY_PROFILE and VENIRA_WORKSPACE.",
+  "version": "3.0.0",
+  "description": "The venira-mcp MCP server in minimal mode (execute_js, shell_status, screen_inspect) plus the venira-coding-workflow skill. execute_js asks for approval by default (VENIRA_JS_EXEC_MODE=ask).",
   "author": {
     "name": "N0moreher0",
     "url": "https://github.com/N0moreher0"
