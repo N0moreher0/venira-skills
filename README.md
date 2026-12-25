@@ -90,7 +90,7 @@ clients/README.md           per-client matrix
 - `git action=push` pushes one branch to a named remote (no force, delete or URL; refused under `strict`). A plain `git push` through `shell_run` is allowed without approval except under `strict`; force/delete/URL pushes still need one in `balanced` and `strict`.
 - The skill assumes minimal mode: 4 tools (`execute_js`, `shell_status`, `screen_inspect`, `switch_workspace`), everything else through `venira.*`.
 - The workspace note (`memory`) is capped at 10000 bytes. Pass `if_version` from the last read when writing; a `conflict` means someone else wrote first.
-- Decisions are cached; external edits bypass the cache, so call `cache_clear` after touching files outside the server.
+- Decisions are cached; external edits bypass the cache, so call `venira.raw("cache_clear")` after touching files outside the server.
 - Snapshots carry the recovery path; `action=restore` with `dry_run=1` first, `paths` to restore a subset.
 - Approvals are human-only; a skill never grants one itself.
 
