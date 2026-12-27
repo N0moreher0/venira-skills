@@ -93,7 +93,7 @@ clients/README.md           per-client matrix
 - Decisions are cached; external edits bypass the cache, so call `venira.raw("cache_clear")` after touching files outside the server.
 - Snapshots carry the recovery path; `action=restore` with `dry_run=1` first, `paths` to restore a subset.
 - Approvals are human-only; a skill never grants one itself.
-- Server builds after 8.0.0 mark `edit_file`, `copy_path`, `git` and `github_connect` as `destructiveHint: true`, so some clients ask for confirmation before running them (not yet in an npm release).
+- Server 8.0.1 and later mark `edit_file`, `copy_path`, `git` and `github_connect` as `destructiveHint: true`, so some clients ask for confirmation before running them.
 
 ## Updating the skill
 
