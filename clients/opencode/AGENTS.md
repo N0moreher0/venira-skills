@@ -18,7 +18,7 @@ Three tools: `execute_js`, `shell_status`, `screen_inspect`. Everything else is 
 - Batch many operations per call and print a short summary.
 - Every call returns `{ ok, status, kind, data, hint? }`: inspect `ok:false`, policy denials throw. The outcome is in `status`; there is no separate `command_status` field.
 - Top-level `await` works in bridged snippets. Static `import` / `export` keeps module mode. Batch independent calls with `Promise.all`; the IPC channel stays referenced until every pending call settles.
-- Default limit 30 s; raise `timeout_s` for builds. Long commands: `venira.shell(cmd)` runs in the background, poll `shell_status`. Check `exit_code`.
+- Default limit 30 s; raise `timeout_s` for builds. Shell: `venira.shell(cmd)` is background by default and returns promptly with `run_id`/`kill_key` (top-level `status: running` while the command is alive). Use `{ background: false }` for short commands you need now, or `{ wait_s: N }` to wait up to N seconds for the final output. Poll with `venira.shellStatus(runId, { wait_seconds })` inside a snippet, or the outer `shell_status` next turn. Check `exit_code`.
 - Rare ops: `venira.help("ci"|"pr"|"secret"|"audit"|"screen"|"ops")`, then `venira.raw(op, args)`.
 
 ## Loop
